@@ -25,7 +25,7 @@ archive against the signed manifest, extracts only the listed files and checks e
 ## Pin on a build server, without an installed engine
 
 ```sh
-v=2.1.0
+v=2.1.1
 gh release download "v$v" -R FreeXStudio-Platform/ultimate-engine -D assets   # or download the four files by hand
 ssh-keygen -Y verify -f SIGNING_KEY.pub -I release@freexstudio.com -n ultimate-engine-release \
   -s assets/manifest.json.sig < assets/manifest.json
@@ -36,7 +36,11 @@ python3 -P -m tools.product.host pin --assets assets --signers SIGNING_KEY.pub -
 
 Run the last line from `.engine/bootstrap/ultimate-engine-$v` (or set `PYTHONPATH` to it). It verifies everything again
 and writes the pin. `--with-python` also prepares the release's own Python environment, installing its two libraries only
-from files that match pinned checksums.
+from files that match pinned checksums, and records the environment's digest in the pin.
+
+`check` refuses a release folder with any file the release does not list, any symlink, or a name other than
+`ultimate-engine-<version>` beside the pin. The only addition it accepts is the environment `--with-python` recorded, and only
+while it is unchanged; `run` uses that environment's interpreter only then, and the running Python otherwise.
 
 ## Use it
 

@@ -3,6 +3,16 @@
 Version numbers are `MAJOR.MINOR.PATCH`. A large change moves MAJOR, a new capability moves MINOR, and fixes move PATCH.
 Every version from 2.0.0 has its own download on the [releases page](https://github.com/FreeXStudio-Platform/ultimate-engine/releases).
 
+## 2.1.1 — 28 November 2026 · Security fixes
+
+Fixes three ways around a pinned copy and the document map, found in a security review of 2.1.0. Update an
+installation with `ultimate-engine update` (it does not ask for the terms again: they are unchanged); pin a project again
+with the new release.
+
+- **`host check` trusts only the release folder.** The pin record must name exactly `ultimate-engine-<version>` beside it; a file the release does not list, or a symlink, is refused.
+- **`host run` never starts an unverified interpreter.** `pin --with-python` records the environment's digest; without a matching digest, `run` uses the Python that runs it.
+- **No write through a symlink.** `ENGINE_PIN.json` and `DOCUMENT_MAP.json` are replaced atomically; the default map path may not lead outside the project.
+
 ## 2.1.0 — 28 November 2026 · Stable release
 
 The document system: Ultimate Engine now takes a project from one sentence to a complete, linked set of documents.
